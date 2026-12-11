@@ -48,7 +48,7 @@ public class MainActivity extends Activity {
     private static final String[] PALABRAS_ESPIA = {
             "spy", "espia", "monitor", "tracker", "track", "stealth", "hidden", "oculto",
             "keylog", "spyware", "parental", "flexispy", "mspy", "hoverwatch", "cocospy",
-            "spyic", "eyezy", "xnspy", "thetruthspy", "spyzie", "clevguard", "kidsguard",
+            "spyic", "mspy.lite", "systemupdate", "eyezy", "xnspy", "thetruthspy", "spyzie", "clevguard", "kidsguard",
             "highster", "spymaster", "phonesheriff", "mobistealth", "cerberus", "talklog",
             "catwatchful", "spyhuman", "androidmonitor", "fonemonitor"
     };
@@ -146,6 +146,7 @@ public class MainActivity extends Activity {
 
         seccion("Qué hacer si algo sale en rojo");
         texto("1. Cambia desde OTRO dispositivo la contraseña de tu cuenta Google, WhatsApp (activa verificación en dos pasos) y redes.\n"
+                + "OJO: si sospechas de alguien cercano, al borrar la app espía esa persona puede notar que ya no recibe datos.\n"
                 + "2. Desinstala la app sospechosa (si no deja, primero quítale 'Administrador del dispositivo').\n"
                 + "3. Revisa en WhatsApp > Dispositivos vinculados y cierra los que no reconozcas.\n"
                 + "4. Pon bloqueo de pantalla con PIN que el amigo no sepa.\n"
@@ -230,6 +231,7 @@ public class MainActivity extends Activity {
             boolean grave = false;
             for (String w : PALABRAS_ESPIA) if (busca.contains(w)) { motivos.add("nombre típico de app espía (" + w + ")"); grave = true; break; }
             for (String w : NOMBRES_FALSOS) if (nom.toLowerCase(Locale.ROOT).contains(w)) { motivos.add("se hace pasar por app del sistema"); grave = true; break; }
+            if (busca.contains("muse") && !busca.contains("museum")) { motivos.add("se llama 'Muse' — verifica si tú la instalaste y qué accesos tiene"); }
             if (sinIcono && !sensibles.isEmpty()) {
                 motivos.add("no tiene icono (oculta) y tiene acceso a: " + String.join(", ", sensibles));
                 grave = true;
